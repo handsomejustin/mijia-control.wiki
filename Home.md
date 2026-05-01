@@ -24,12 +24,13 @@
 - **RESTful API** — JWT 认证 + Swagger 文档（`/api/docs/`），支持第三方集成
 - **CLI 工具** — `mijia-control` 命令行，脚本化控制设备
 - **AI Agent 友好** — 标准 API 接口，可直接对接 AI 框架
+- **MCP Server** — 内置 MCP 协议支持，Claude Code 等可一键接入
 - **实时通信** — SocketIO 推送设备状态变更
 - **定时自动化** — 支持 cron、interval、日出/日落触发
 
 ## 🏗️ 技术栈
 
-**Flask** + **SQLAlchemy** + **MySQL** + **SocketIO** + **Marshmallow** + **mijiaAPI**
+**Flask** + **SQLAlchemy** + **MySQL** + **SocketIO** + **Marshmallow** + **mijiaAPI** + **MCP**
 
 详见 [[Installation]] 了解完整的环境要求和依赖。
 

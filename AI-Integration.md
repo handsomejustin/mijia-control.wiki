@@ -47,6 +47,59 @@ curl -X POST http://127.0.0.1:5000/api/tokens/ \
 
 ---
 
+## MCP Server（推荐）
+
+本项目内置 MCP Server，支持 **Claude Code**、**Hermes Agent** 等任何兼容 MCP 协议的 AI Agent 直接调用，无需手动编写 HTTP 请求。
+
+### 安装
+
+```bash
+pip install -e ".[mcp]"
+```
+
+### 环境变量
+
+```bash
+export MIJIA_API_URL=http://127.0.0.1:5000/api
+export MIJIA_TOKEN=eyJhbGci...   # JWT Token 或 API Token
+```
+
+### Claude Code 中使用
+
+```bash
+# 注册 MCP 服务器
+claude mcp add mijia -- python -m mcp_server
+
+# 之后在对话中直接说
+# "帮我把客厅的灯关掉"
+# "查看所有设备的在线状态"
+# "执行回家场景"
+```
+
+### 可用工具
+
+| 工具 | 功能 |
+|------|------|
+| `list_devices` | 列出所有设备 |
+| `get_device` | 查看设备详情与规格（属性列表、动作列表） |
+| `get_property` | 读取设备属性（亮度、温度、开关状态等） |
+| `set_property` | 设置设备属性（开灯、调亮度、设温度等） |
+| `run_action` | 执行设备动作（开始清扫、回充等） |
+| `list_scenes` | 列出所有场景 |
+| `run_scene` | 执行场景 |
+| `list_homes` | 列出所有家庭 |
+| `get_home` | 查看家庭详情 |
+
+### 其他 MCP 客户端
+
+任何支持 MCP 协议的客户端都可以连接。服务启动命令：
+
+```bash
+python -m mcp_server
+```
+
+---
+
 ## OpenClaw 集成
 
 [OpenClaw](https://github.com/openclaw) 是一个开源 AI Agent 框架，支持通过 HTTP 工具调用外部 API。
