@@ -15,6 +15,7 @@
 | [[API Reference]] | REST API 详细文档 |
 | [[CLI Guide]] | 命令行工具使用指南 |
 | [[AI Integration]] | AI Agent 集成指南 |
+| [[HomeKit Bridge]] | Apple 家庭 & Siri 控制指南 |
 | [[Development]] | 开发与贡献指南 |
 | [[FAQ]] | 常见问题 |
 
@@ -25,12 +26,13 @@
 - **CLI 工具** — `mijia-control` 命令行，脚本化控制设备
 - **AI Agent 友好** — 标准 API 接口，可直接对接 AI 框架
 - **MCP Server** — 内置 MCP 协议支持，Claude Code 等可一键接入
+- **HomeKit 桥接** — Apple 家庭 App 和 Siri 直接控制米家设备
 - **实时通信** — SocketIO 推送设备状态变更
 - **定时自动化** — 支持 cron、interval、日出/日落触发
 
 ## 🏗️ 技术栈
 
-**Flask** + **SQLAlchemy** + **MySQL** + **SocketIO** + **Marshmallow** + **mijiaAPI** + **MCP**
+**Flask** + **SQLAlchemy** + **MySQL** + **SocketIO** + **Marshmallow** + **mijiaAPI** + **MCP** + **HAP-Python**
 
 详见 [[Installation]] 了解完整的环境要求和依赖。
 

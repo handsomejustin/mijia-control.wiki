@@ -107,6 +107,64 @@ GET /api/devices/<did>
 
 ---
 
+## HomeKit 桥接
+
+### Q: HomeKit Bridge 启动报错 `未设置 MIJIA_TOKEN`
+
+需要先获取 JWT Token 并设置为环境变量：
+
+```bash
+mijia-control login
+# 然后设置环境变量
+export MIJIA_TOKEN=$(cat ~/.config/mijia-control/token.json | python -c "import sys,json;print(json.load(sys.stdin)['token'])")
+```
+
+详见 [[HomeKit Bridge]]。
+
+### Q: iPhone 家庭 App 找不到 Bridge
+
+- 确保手机和电脑在**同一局域网**
+- Windows 用户需安装 [Bonjour Print Services](https://developer.apple.com/bonjour/)
+- 确认端口 51826 未被占用
+- 尝试手动输入 PIN 码 `123-45-678`
+
+### Q: 某个设备映射类型不正确
+
+创建 `homekit_mapping.yaml` 手动指定：
+
+```yaml
+devices:
+  你的设备model: light    # 可选: light, outlet, switch, thermostat, heater, ignored
+```
+
+修改后重启 Bridge 即可生效，不需要重新配对。
+
+### Q: 设备属性读取报 500 错误
+
+Bridge 会自动从 `spec_data` 发现正确的属性名。如果设备缺少 `spec_data`，Bridge 会自动调用详情 API 补充。确保 Flask API 服务正常运行。
+
+### Q: 状态同步有延迟
+
+HomeKit → 米家的控制是实时的，米家 → HomeKit 的状态同步依赖 10 秒间隔的轮询，延迟约 3-10 秒，属于正常现象。
+
+### Q: Bridge 重启后需要重新配对吗
+
+不需要。配对信息保存在 `homekit.state` 文件中。只要此文件存在，重启后自动恢复配对。如果删除了此文件，则需要重新配对。
+
+### Q: Bridge 提示端口被占用
+
+```bash
+# 查看端口占用（Linux/Mac）
+lsof -i :51826
+
+# Windows
+netstat -ano | findstr 51826
+```
+
+或修改 `.env` 中的 `HOMEKIT_PORT` 使用其他端口。
+
+---
+
 ## API 与认证
 
 ### Q: JWT Token 有效期多久
