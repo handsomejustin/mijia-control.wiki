@@ -1,10 +1,10 @@
-# 🏠 米家智能设备控制系统 — Wiki
+# 🏠 mijia-control — Wiki
 
-> 基于 Flask 的米家智能家居设备管理平台，提供 **Web UI**、**REST API**、**CLI** 和 **SocketIO 实时通信** 等多种控制接口。
+> AI 驱动的米家智能家居控制平台 — Web / API / CLI / MCP / HomeKit 全接口覆盖。
 
 ## ✨ 一句话介绍
 
-用 AI 驱动你的米家设备。通过标准 REST API 接口，轻松对接 OpenClaw、Hermes Agent 等 AI Agent 框架，实现自然语言控制智能家居。
+用 AI 驱动你的米家设备。通过 REST API 和 MCP 协议，轻松对接 Claude Code、Hermes Agent 等 AI Agent 框架，实现自然语言控制智能家居；通过 HomeKit Bridge，还能在 Apple 家庭 App 和 Siri 中直接控制。
 
 ## 📋 快速导航
 
