@@ -1,6 +1,6 @@
 # 安装与配置指南
 
-本文详细说明如何从零部署 mijia-control（AI 驱动的米家智能家居控制平台）。
+本文详细说明如何从零部署 MijiaPilot（米家 × MCP × AI Agent × HomeKit 全桥接智能家居平台）。
 
 ## 环境要求
 

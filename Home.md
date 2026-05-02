@@ -1,6 +1,6 @@
-# 🏠 mijia-control — Wiki
+# 🏠 MijiaPilot — Wiki
 
-> AI 驱动的米家智能家居控制平台 — Web / API / CLI / MCP / HomeKit 全接口覆盖。
+> 米家 × MCP × AI Agent × HomeKit 全桥接智能家居平台。
 
 ## ✨ 一句话介绍
 

@@ -32,6 +32,19 @@
   },
   "customNotes": [],
   "directoryMap": {},
-  "hotPaths": [],
+  "hotPaths": [
+    {
+      "path": "Home.md",
+      "accessCount": 1,
+      "lastAccessed": 1777712428530,
+      "type": "file"
+    },
+    {
+      "path": "Installation.md",
+      "accessCount": 1,
+      "lastAccessed": 1777712433918,
+      "type": "file"
+    }
+  ],
   "userDirectives": []
 }
